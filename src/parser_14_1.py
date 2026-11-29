@@ -1,8 +1,8 @@
 """простой вариант parser_14_1.py
-   без проверок и без обработки ошибок
-   Читает data/products.json и создаёт
-   объекты классов Product и Category
-   из модуля main_14_1.
+без проверок и без обработки ошибок
+Читает data/products.json и создаёт
+объекты классов Product и Category
+из модуля main_14_1.
 """
 
 import json
