@@ -59,7 +59,7 @@ class Product:
         if new_price < self.__price:
             try:
                 answer = input(
-                    f'Понизить цену с {self.__price} до {new_price}? (y/n): '
+                    f'Понизить цену с {self.__price:.2f} до {new_price:.2f}? (y/n): '
                 )
             except EOFError:
                 answer = 'n'
@@ -69,7 +69,7 @@ class Product:
         self.__price = new_price
 
     def __str__(self):
-        return f'{self.name}, {self.price} руб. Остаток: {self.quantity} шт.'
+        return f'{self.name}, {self.price:.2f} руб. Остаток: {self.quantity} шт.'
 
 
 class Category:
@@ -121,7 +121,7 @@ class Category:
     def products(self) -> str:
         """Геттер приватного списка товаров: строка со всеми товарами"""
         return ''.join(
-            f'{product.name}, {product.price} руб. '
+            f'{product.name}, {product.price:.2f} руб. '
             f'Остаток: {product.quantity} шт.\n'
             for product in self.__products
         )

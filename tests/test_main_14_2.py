@@ -80,7 +80,7 @@ def test_attributes_set_from_arguments(make_product):
                      price=180000.0, quantity=5)
     assert p.name == 'Samsung Galaxy S23 Ultra'
     assert p.description == '256GB'
-    assert p.price == 180000.0
+    assert p.price == 180000.0 ####
     assert p.quantity == 5
 
 
@@ -89,13 +89,13 @@ def test_price_is_private(make_product):
     p = make_product()
     with pytest.raises(AttributeError):
         p.__price
-    assert p._Product__price == 180000.0
+    assert p._Product__price == 180000.0 ####
 
 
 # тест геттер и сеттер цены Product
 
 def test_getter_returns_private_price(product):
-    assert product.price == 180000.0
+    assert product.price == 180000.0 ####
 
 
 def test_setter_increases_price_without_confirmation(product, no_input):
@@ -107,7 +107,7 @@ def test_setter_increases_price_without_confirmation(product, no_input):
 @pytest.mark.parametrize('bad_price', [0, 0.0, -100, -0.01])
 def test_setter_rejects_not_positive_price(product, capsys, bad_price):
     product.price = bad_price
-    assert product.price == 180000.0
+    assert product.price == 180000.0 ####
     assert PRICE_ERROR in capsys.readouterr().out
 
 
@@ -219,16 +219,16 @@ def test_products_list_is_private(category):
 
 def test_products_getter_returns_formatted_string(category):
     """Геттер возвращает строку по шаблону "Название, X руб. Остаток: X шт.\n" """
-    expected = ('Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт.\n'
-                'Iphone 15, 210000.0 руб. Остаток: 8 шт.\n')
+    expected = ('Samsung Galaxy S23 Ultra, 180000.00 руб. Остаток: 5 шт.\n'
+                'Iphone 15, 210000.00 руб. Остаток: 8 шт.\n')
     assert isinstance(category.products, str)
     assert category.products == expected
 
 
 @pytest.mark.parametrize('items, expected', [
-    ([('Товар 1', 80.0, 15)], 'Товар 1, 80.0 руб. Остаток: 15 шт.\n'),
+    ([('Товар 1', 80.0, 15)], 'Товар 1, 80.00 руб. Остаток: 15 шт.\n'),
     ([('Товар 1', 10.0, 1), ('Товар 2', 20, 2)],
-     'Товар 1, 10.0 руб. Остаток: 1 шт.\nТовар 2, 20 руб. Остаток: 2 шт.\n'),
+     'Товар 1, 10.00 руб. Остаток: 1 шт.\nТовар 2, 20.00 руб. Остаток: 2 шт.\n'),
     ([], ''),
 ])
 def test_products_getter_format(make_product, items, expected):
@@ -246,7 +246,7 @@ def test_products_getter_matches_str_of_each_product(category):
 def test_add_product_appends_and_returns_none(category, make_product):
     result = category.add_product(make_product(name='55" QLED 4K', price=123000.0, quantity=7))
     assert result is None
-    assert '55" QLED 4K, 123000.0 руб. Остаток: 7 шт.' in category.products
+    assert '55" QLED 4K, 123000.00 руб. Остаток: 7 шт.' in category.products
     assert len(category._Category__products) == 3
 
 
@@ -319,4 +319,4 @@ def test_empty_category_is_allowed():
 
 def test_str_format(make_product):
     p = make_product(name='Iphone 15', price=210000.0, quantity=8)
-    assert str(p) == 'Iphone 15, 210000.0 руб. Остаток: 8 шт.'
+    assert str(p) == 'Iphone 15, 210000.00 руб. Остаток: 8 шт.'
