@@ -12,7 +12,7 @@ from src.main_14_1 import Category, Product
 @pytest.fixture(autouse=True)
 def reset_counters():
     """Обнуляет счётчики класса перед каждым тестом
-       чтобы тесты не зависели друг от друга"""
+    чтобы тесты не зависели друг от друга"""
     Category.category_count = 0
     Category.product_count = 0
     yield
@@ -22,7 +22,9 @@ def reset_counters():
 def products():
     """Три товара для категории"""
     return [
-        Product("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5),
+        Product(
+            "Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5
+        ),
         Product("Iphone 15", "512GB, Gray space", 210000.0, 8),
         Product("Xiaomi Redmi Note 11", "1024GB, Синий", 31000.0, 14),
     ]
@@ -31,7 +33,7 @@ def products():
 @pytest.fixture
 def product():
     """Один товар с ценой с копейками"""
-    return Product("55\" QLED 4K", "Фоновая подсветка", 123000.99, 7)
+    return Product('55" QLED 4K', "Фоновая подсветка", 123000.99, 7)
 
 
 @pytest.fixture
@@ -63,7 +65,9 @@ def test_product_price_is_float_with_kopecks(product):
     assert product.price == 123000.99
 
 
-@pytest.mark.parametrize("raw_price, expected", [(100, 100.0), ("250.50", 250.5), (99.99, 99.99)])
+@pytest.mark.parametrize(
+    "raw_price, expected", [(100, 100.0), ("250.50", 250.5), (99.99, 99.99)]
+)
 def test_product_price_converted_to_float(raw_price, expected):
     """Любое переданное число приводится к float."""
     assert Product("Товар", "Описание", raw_price, 1).price == expected
