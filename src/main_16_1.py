@@ -14,8 +14,8 @@ Category.add_product принимает только Product и его насл�
 
 from src.main_15_1 import Category, Product
 
-
 #  доработка Product.__add__: складывать можно только товары одного класса
+
 
 def product_add(self, other) -> float:
     """
@@ -32,10 +32,11 @@ def product_add(self, other) -> float:
     return self.price * self.quantity + other.price * other.quantity
 
 
-Product.__add__ = product_add         # в Product заменён только один метод
+Product.__add__ = product_add  # в Product заменён только один метод
 
 
 #  доработка Category.add_product: добавлять можно только Product и наследников
+
 
 def category_add_product(self, product: Product) -> None:
     """
@@ -48,11 +49,13 @@ def category_add_product(self, product: Product) -> None:
             f"В список товаров категории можно добавить объект Product "
             f"или его наследника, а получен объект {type(product).__name__}: {product!r}"
         )
-    self._Category__products.append(product)    # приватный список Category: имя искажается именем класса Category
+    self._Category__products.append(
+        product
+    )  # приватный список Category: имя искажается именем класса Category
     Category.product_count += 1
 
 
-Category.add_product = category_add_product     # в Category заменён только один метод
+Category.add_product = category_add_product  # в Category заменён только один метод
 
 
 class Smartphone(Product):
@@ -74,9 +77,20 @@ class Smartphone(Product):
     memory: int
     color: str
 
-    def __init__(self, name: str, description: str, price: float, quantity: int,
-                 efficiency: float, model: str, memory: int, color: str) -> None:
-        super().__init__(name, description, price, quantity)  # общие атрибуты задаёт родитель
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        efficiency: float,
+        model: str,
+        memory: int,
+        color: str,
+    ) -> None:
+        super().__init__(
+            name, description, price, quantity
+        )  # общие атрибуты задаёт родитель
         self.efficiency = efficiency
         self.model = model
         self.memory = memory
@@ -100,19 +114,48 @@ class LawnGrass(Product):
     germination_period: str
     color: str
 
-    def __init__(self, name: str, description: str, price: float, quantity: int,
-                 country: str, germination_period: str, color: str) -> None:
-        super().__init__(name, description, price, quantity)  # общие атрибуты задаёт родитель
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        country: str,
+        germination_period: str,
+        color: str,
+    ) -> None:
+        super().__init__(
+            name, description, price, quantity
+        )  # общие атрибуты задаёт родитель
         self.country = country
         self.germination_period = germination_period
         self.color = color
 
 
-if __name__ == '__main__':
-    smartphone1 = Smartphone("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5, 95.5,
-                             "S23 Ultra", 256, "Серый")
-    smartphone2 = Smartphone("Iphone 15", "512GB, Gray space", 210000.0, 8, 98.2, "15", 512, "Gray space")
-    smartphone3 = Smartphone("Xiaomi Redmi Note 11", "1024GB, Синий", 31000.0, 14, 90.3, "Note 11", 1024, "Синий")
+if __name__ == "__main__":
+    smartphone1 = Smartphone(
+        "Samsung Galaxy S23 Ultra",
+        "256GB, Серый цвет, 200MP камера",
+        180000.0,
+        5,
+        95.5,
+        "S23 Ultra",
+        256,
+        "Серый",
+    )
+    smartphone2 = Smartphone(
+        "Iphone 15", "512GB, Gray space", 210000.0, 8, 98.2, "15", 512, "Gray space"
+    )
+    smartphone3 = Smartphone(
+        "Xiaomi Redmi Note 11",
+        "1024GB, Синий",
+        31000.0,
+        14,
+        90.3,
+        "Note 11",
+        1024,
+        "Синий",
+    )
 
     print(smartphone1.name)
     print(smartphone1.description)
@@ -141,8 +184,24 @@ if __name__ == '__main__':
     print(smartphone3.memory)
     print(smartphone3.color)
 
-    grass1 = LawnGrass("Газонная трава", "Элитная трава для газона", 500.0, 20, "Россия", "7 дней", "Зеленый")
-    grass2 = LawnGrass("Газонная трава 2", "Выносливая трава", 450.0, 15, "США", "5 дней", "Темно-зеленый")
+    grass1 = LawnGrass(
+        "Газонная трава",
+        "Элитная трава для газона",
+        500.0,
+        20,
+        "Россия",
+        "7 дней",
+        "Зеленый",
+    )
+    grass2 = LawnGrass(
+        "Газонная трава 2",
+        "Выносливая трава",
+        450.0,
+        15,
+        "США",
+        "5 дней",
+        "Темно-зеленый",
+    )
 
     print(grass1.name)
     print(grass1.description)
@@ -173,8 +232,12 @@ if __name__ == '__main__':
     else:
         print("Не возникла ошибка TypeError при попытке сложения")
 
-    category_smartphones = Category("Смартфоны", "Высокотехнологичные смартфоны", [smartphone1, smartphone2])
-    category_grass = Category("Газонная трава", "Различные виды газонной травы", [grass1, grass2])
+    category_smartphones = Category(
+        "Смартфоны", "Высокотехнологичные смартфоны", [smartphone1, smartphone2]
+    )
+    category_grass = Category(
+        "Газонная трава", "Различные виды газонной травы", [grass1, grass2]
+    )
 
     category_smartphones.add_product(smartphone3)
 
