@@ -132,7 +132,9 @@ def make_order(make_product):
         product_count=2,
     ):
         if product is None:
-            product = make_product(name="Iphone 15", description="512GB", price=210000.0, quantity=8)
+            product = make_product(
+                name="Iphone 15", description="512GB", price=210000.0, quantity=8
+            )
         return Order(name, description, product, product_count)
 
     return _make
@@ -175,7 +177,12 @@ def test_base_product_declares_common_functionality():
     assert getattr(BaseProduct.price, "__isabstractmethod__", False) is True
     assert getattr(BaseProduct.__str__, "__isabstractmethod__", False) is True
     assert getattr(BaseProduct.__add__, "__isabstractmethod__", False) is True
-    assert set(BaseProduct.__annotations__) >= {"name", "description", "quantity", "price"}
+    assert set(BaseProduct.__annotations__) >= {
+        "name",
+        "description",
+        "quantity",
+        "price",
+    }
 
 
 @pytest.mark.parametrize(
@@ -187,7 +194,9 @@ def test_all_product_classes_are_base_product_children(cls):
     assert isinstance(BaseProduct, type)
 
 
-@pytest.mark.parametrize("cls", [Smartphone, LawnGrass], ids=["Smartphone", "LawnGrass"])
+@pytest.mark.parametrize(
+    "cls", [Smartphone, LawnGrass], ids=["Smartphone", "LawnGrass"]
+)
 def test_children_inherit_only_product(cls):
     """Smartphone и LawnGrass наследуются только от Product"""
     assert cls.__bases__ == (Product,)
@@ -277,16 +286,29 @@ def test_product_bases_list_mixin_first():
 
 def test_children_take_mixin_through_product(smartphone, grass):
     """Наследники получают миксин и базовый класс через Product"""
-    assert Smartphone.__mro__ == (Smartphone, Product, InfoMixin, BaseProduct, ABC, object)
-    assert LawnGrass.__mro__ == (LawnGrass, Product, InfoMixin, BaseProduct, ABC, object)
-
-
+    assert Smartphone.__mro__ == (
+        Smartphone,
+        Product,
+        InfoMixin,
+        BaseProduct,
+        ABC,
+        object,
+    )
+    assert LawnGrass.__mro__ == (
+        LawnGrass,
+        Product,
+        InfoMixin,
+        BaseProduct,
+        ABC,
+        object,
+    )
 
 
 def test_mixin_is_not_a_product():
     """Миксин сам по себе не является классом продукта"""
     assert not issubclass(InfoMixin, BaseProduct)
     assert not issubclass(InfoMixin, Product)
+
 
 #  тест класса-миксина InfoMixin
 
@@ -295,13 +317,22 @@ def test_mixin_prints_class_and_parameters(capsys):
     """При создании объекта печатается класс и все параметры, как в примере задания"""
     Product("Продукт1", "Описание продукта", 1200, 10)
     printed = capsys.readouterr().out
-    assert printed == "Создан объект: Product('Продукт1', 'Описание продукта', 1200, 10)\n"
+    assert (
+        printed == "Создан объект: Product('Продукт1', 'Описание продукта', 1200, 10)\n"
+    )
 
 
 def test_mixin_prints_real_class_of_children(capsys):
     """Для наследников печатается их собственный класс, а не Product"""
     smartphone = Smartphone(
-        "Samsung Galaxy S23 Ultra", "256GB", 180000.0, 5, 95.5, "S23 Ultra", 256, "Серый"
+        "Samsung Galaxy S23 Ultra",
+        "256GB",
+        180000.0,
+        5,
+        95.5,
+        "S23 Ultra",
+        256,
+        "Серый",
     )
     grass = LawnGrass(
         "Газонная трава", "Элитная трава", 500.0, 20, "Россия", "7 дней", "Зеленый"
@@ -339,8 +370,6 @@ def test_mixin_prints_real_class_of_children(capsys):
         ),
     ],
 )
-
-
 def test_mixin_prints_positional_and_keyword_arguments(capsys, args, kwargs, expected):
     """Миксин печатает и позиционные и именованные аргументы создания"""
     Product(*args, **kwargs)
@@ -352,7 +381,6 @@ def test_mixin_prints_even_when_creation_fails(capsys):
     with pytest.raises(TypeError):
         Product()
     assert capsys.readouterr().out == "Создан объект: Product()\n"
-
 
 
 def test_mixin_prints_once_per_object(capsys):
@@ -369,9 +397,7 @@ def test_mixin_prints_on_factory_creation(capsys):
         {"name": "Товар", "description": "Описание", "price": 100.0, "quantity": 3}
     )
     printed = capsys.readouterr().out
-    assert (
-        printed == "Создан объект: Product('Товар', 'Описание', 100.0, 3)\n"
-    )
+    assert printed == "Создан объект: Product('Товар', 'Описание', 100.0, 3)\n"
 
 
 def test_mixin_does_not_change_object_state(product):
@@ -478,9 +504,7 @@ def test_base_entity_is_abstract():
         BaseEntity("Заказ №1", "Покупка товара")
 
 
-@pytest.mark.parametrize(
-    "cls", [Category, Order], ids=["Category", "Order"]
-)
+@pytest.mark.parametrize("cls", [Category, Order], ids=["Category", "Order"])
 def test_category_and_order_inherit_base_entity(cls):
     """Категория и заказ наследуют общие name и description из BaseEntity"""
     assert issubclass(cls, BaseEntity)
@@ -650,8 +674,12 @@ def test_order_requires_all_arguments():
 
 def test_order_str_shows_product_count_and_total(make_product, make_order):
     """Строка заказа содержит название, товар, количество и итоговую стоимость"""
-    item = make_product(name="Iphone 15", description="512GB", price=210000.0, quantity=8)
-    order = make_order(name="Заказ №7", description="Покупка", product=item, product_count=2)
+    item = make_product(
+        name="Iphone 15", description="512GB", price=210000.0, quantity=8
+    )
+    order = make_order(
+        name="Заказ №7", description="Покупка", product=item, product_count=2
+    )
     assert str(order) == (
         "Заказ №7, Товар: Iphone 15 - 2 шт., Итоговая стоимость: 420000.00 руб."
     )
