@@ -54,7 +54,9 @@ def make_smartphone(name="Смартфон 1", price=180000.0, quantity=5):
 
 def make_grass(name="Газонная трава", price=500.0, quantity=10):
     """газонная трава"""
-    return LawnGrass(name, "Элитная трава", price, quantity, "Россия", "7 дней", "Зеленый")
+    return LawnGrass(
+        name, "Элитная трава", price, quantity, "Россия", "7 дней", "Зеленый"
+    )
 
 
 def force_quantity(product, value):
@@ -184,7 +186,6 @@ def test_positive_quantity_is_created(factory):
     assert product.quantity == 1
 
 
-
 def test_middle_price_of_category():
     """средняя цена: сумма цен делится на количество товаров категории"""
     category = Category(
@@ -212,7 +213,11 @@ def test_middle_price_ignores_quantity():
 
 def test_middle_price_single_product():
     """один товар - средняя цена равна его цене"""
-    category = Category("Один товар", "Категория из одного товара", [make_product("Товар 1", 1234.56, 2)])
+    category = Category(
+        "Один товар",
+        "Категория из одного товара",
+        [make_product("Товар 1", 1234.56, 2)],
+    )
 
     assert category.middle_price() == 1234.56
 
@@ -241,7 +246,6 @@ def test_middle_price_of_category_with_heirs():
     )
 
     assert category.middle_price() == 150.0
-
 
 
 def test_add_product_with_zero_quantity_raises_custom_error():
